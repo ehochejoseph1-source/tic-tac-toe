@@ -88,15 +88,22 @@ const gameController = (() => {
     return {playRound , checkWinner , getWinner} 
 })()
 
-gameController.playRound(8)
-gameController.playRound(0)
-gameController.playRound(3)
-gameController.playRound(7)
-gameController.playRound(4)
-gameController.playRound(2)
-gameController.playRound(5)
 
-console.log(Gameboard.getBoard())
+const DisplayController = (() => {
+    let buttons = document.querySelectorAll(".cell")
+
+    buttons.forEach(button => {
+        button.addEventListener("click" , () => {
+        gameController.playRound(button.id)
+           console.log(button.id)
+           console.log(Gameboard.getBoard())
+        })
+    })
+})();
 gameController.checkWinner()
 gameController.getWinner()
+
+
+
+
 

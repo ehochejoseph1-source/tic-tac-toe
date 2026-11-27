@@ -7,6 +7,8 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <h3></h3>
+    <button class="restart">Restart/Replay</button>
     <div id="buttons">
         <button class="cell" id="0"></button>
         <button class="cell" id="1"></button>
@@ -18,6 +20,15 @@
         <button class="cell" id="7"></button>
         <button class="cell" id="8"></button>
     </div>
+    <dialog id="entrance">
+        <form method="dialog">
+            <label for="first">First Player</label>
+            <input type="text" id="first" name="first">
+            <label for="second">Second Player</label>
+            <input type="text" id="second" name="second">
+            <button class="start">Start</button>
+        </form>
+    </dialog>
     <script src="script.js"></script>
 </body>
 </html>

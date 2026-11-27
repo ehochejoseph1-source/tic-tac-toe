@@ -1,3 +1,7 @@
+ let entrance = document.getElementById("entrance")
+entrance.showModal()
+let message = document.querySelector("h3")
+let restartBtn = document.querySelector(".restart")
 const Gameboard = (() => {
     const board = ["" , "" , "" , "" , "" , "" , "" , "" , ""]
 
@@ -24,11 +28,27 @@ const Gameboard = (() => {
 function createPlayer(name , marker) {
     return {name , marker} 
 }
-    
+   
 const gameController = (() => {
     let turncount = 0;
-    const player1 = createPlayer("ebuka" , "X");
-    const player2 = createPlayer("emeka" , "O");
+    let player1;
+    let player2;
+
+    function restartRound() {
+        Gameboard.resetBoard()
+         turncount = 0
+    }
+
+    let startB = document.querySelector(".start")
+    startB.addEventListener("click", () => {
+        let firstPlayer = document.getElementById("first")
+        let secondPlayer = document.getElementById("second")
+
+        player1 = createPlayer(firstPlayer.value , "X");
+        player2 = createPlayer(secondPlayer.value , "O");
+    }) 
+   
+    
 
     function getCurrentPlayer() {
         if (turncount % 2 === 0) {
@@ -89,7 +109,7 @@ const gameController = (() => {
        
     }
 
-    return {playRound , checkWinner , getWinner , getCurrentPlayer} 
+    return {playRound ,restartRound , checkWinner , getWinner , getCurrentPlayer , turncount} 
 })()
 
 
@@ -100,23 +120,38 @@ const DisplayController = (() => {
         button.addEventListener("click" , () => {
             let currentPlayer = gameController.getCurrentPlayer()
 
-           button.textContent = currentPlayer.marker
+          if ( button.textContent === "") {
+             button.textContent = currentPlayer.marker
+          }
            
         gameController.playRound(button.id)
            console.log(Gameboard.getBoard())
            let Win = gameController.checkWinner()
            if (Win !== undefined) {
-            gameController.getWinner()
+           let winner = gameController.getWinner()
             console.log(gameController.checkWinner())
-           }
-
+            message.textContent = `${winner} has won`
+            buttons.forEach(button => {
+            button.disabled = true
+           })
+        } else if (Gameboard.getBoard().every(cell => cell !== "")) {
+            console.log("it is a draw")
+            message.textContent = "it is a draw"
+            buttons.forEach(button => {
+            button.disabled = true
+           })
+        }
           
-        })
+           
+        })       
+    }) 
+    restartBtn.addEventListener("click" , () => {
+        message.textContent = ""
+        gameController.restartRound()
+    buttons.forEach(button => {
+        button.textContent = ""
+        button.disabled = false
     })
+})
 })();
-
-
-
-
-
 

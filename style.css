@@ -15,3 +15,6 @@ body {
     grid-template-rows: repeat(3 , 1fr);
     margin-top: 50px;
 }
+.cell {
+   font-size: 3.5em; 
+}

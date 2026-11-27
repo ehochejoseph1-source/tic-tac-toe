@@ -95,9 +95,13 @@ const gameController = (() => {
 
 const DisplayController = (() => {
     let buttons = document.querySelectorAll(".cell")
-
     buttons.forEach(button => {
+         
         button.addEventListener("click" , () => {
+            let currentPlayer = gameController.getCurrentPlayer()
+
+           button.textContent = currentPlayer.marker
+           
         gameController.playRound(button.id)
            console.log(Gameboard.getBoard())
            let Win = gameController.checkWinner()
@@ -105,6 +109,8 @@ const DisplayController = (() => {
             gameController.getWinner()
             console.log(gameController.checkWinner())
            }
+
+          
         })
     })
 })();

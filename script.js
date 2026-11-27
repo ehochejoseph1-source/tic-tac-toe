@@ -62,30 +62,34 @@ const gameController = (() => {
             [0, 4, 8],
             [2, 4, 6]
         ]
+        
         for (const combination of winningCombinations) {
             if (board[combination[0]] !== "" && board[combination[0]] === board[combination[1]] && board[combination[1]] === board[combination[2]]) {
-                console.log(`${board[combination[0]]}`);
+               
                 return board[combination[0]];
                 
             }
         }
+        
     }
 
     function getWinner() {
-        let winner;
+        let winner = {}
       const winningMarker = checkWinner()
         if (winningMarker === player1.marker) {
-            winner = player1
+           winner = player1
         }
         else if (winningMarker === player2.marker) {
-            winner = player2
+          winner = player2
+           
         }
-        console.log(winner.name)
-       return winner.name
+         console.log(winner.name)
+            return winner.name
+       
        
     }
 
-    return {playRound , checkWinner , getWinner} 
+    return {playRound , checkWinner , getWinner , getCurrentPlayer} 
 })()
 
 
@@ -95,13 +99,16 @@ const DisplayController = (() => {
     buttons.forEach(button => {
         button.addEventListener("click" , () => {
         gameController.playRound(button.id)
-           console.log(button.id)
            console.log(Gameboard.getBoard())
+           let Win = gameController.checkWinner()
+           if (Win !== undefined) {
+            gameController.getWinner()
+            console.log(gameController.checkWinner())
+           }
         })
     })
 })();
-gameController.checkWinner()
-gameController.getWinner()
+
 
 
 

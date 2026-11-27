@@ -2,6 +2,7 @@
 entrance.showModal()
 let message = document.querySelector("h3")
 let restartBtn = document.querySelector(".restart")
+let replayBtn = document.querySelector(".replay")
 const Gameboard = (() => {
     const board = ["" , "" , "" , "" , "" , "" , "" , "" , ""]
 
@@ -146,6 +147,15 @@ const DisplayController = (() => {
         })       
     }) 
     restartBtn.addEventListener("click" , () => {
+        message.textContent = ""
+        gameController.restartRound()
+    buttons.forEach(button => {
+        button.textContent = ""
+        button.disabled = false
+    })
+    entrance.showModal()
+})
+     replayBtn.addEventListener("click" , () => {
         message.textContent = ""
         gameController.restartRound()
     buttons.forEach(button => {
